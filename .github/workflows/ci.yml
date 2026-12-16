@@ -21,10 +21,12 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           coverage: none
-          tools: composer:v2
+          tools: ${{ matrix.php-version == '8.5' && 'composer:v2, pint:1.33.0' || 'composer:v2' }}
 
       - name: Install Composer dependencies
-        run: composer install --no-progress --prefer-dist --optimize-autoloader
+        env:
+          FLUENT_ASSERTIONS_VERSION: ${{ (matrix.php-version == '8.4' || matrix.php-version == '8.5') && '^13' || '^12' }}
+        run: composer update --with "k2gl/phpunit-fluent-assertions:$FLUENT_ASSERTIONS_VERSION" --no-progress --prefer-dist --optimize-autoloader
 
       - name: PHPUnit
         run: vendor/bin/phpunit
@@ -33,7 +35,8 @@ jobs:
         run: vendor/bin/phpstan analyse
 
       - name: Pint (dry-run)
-        run: vendor/bin/pint --test
+        if: matrix.php-version == '8.5'
+        run: composer cs
 
       - name: No native assertions in tests
         run: |

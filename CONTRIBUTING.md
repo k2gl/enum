@@ -16,6 +16,13 @@ Fork and clone the repository, then install the dependencies:
 composer install
 ```
 
+For the code-style checks, install Pint 1.33.0 with PHP 8.3 or higher. Make sure
+Composer's global bin directory is on your `PATH`.
+
+```bash
+composer global require laravel/pint:1.33.0
+```
+
 ## Running the checks
 
 A single command runs the full gate — tests, static analysis, and code style:
@@ -33,8 +40,8 @@ composer cs        # code-style check (dry run)
 composer cs-fix    # apply code-style fixes
 ```
 
-Please make sure `composer check` passes before opening a pull request. CI runs the
-same checks on every supported PHP version.
+Please make sure `composer check` passes before opening a pull request. CI tests
+every supported PHP version and runs Pint on PHP 8.5.
 
 ## Coding standards
 
