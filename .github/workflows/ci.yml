@@ -2,9 +2,13 @@ name: CI
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -15,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
@@ -27,6 +33,10 @@ jobs:
         env:
           FLUENT_ASSERTIONS_VERSION: ${{ (matrix.php-version == '8.4' || matrix.php-version == '8.5') && '^13' || '^12' }}
         run: composer update --with "k2gl/phpunit-fluent-assertions:$FLUENT_ASSERTIONS_VERSION" --no-progress --prefer-dist --optimize-autoloader
+
+      - name: Audit dependencies
+        if: matrix.php-version == '8.5'
+        run: composer audit --locked
 
       - name: PHPUnit
         run: vendor/bin/phpunit

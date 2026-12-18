@@ -25,6 +25,20 @@ composer global require laravel/pint:1.33.0
 
 ## Running the checks
 
+With PHP 8.4 or later, Composer, Make and Pint 1.33.0 on the `PATH`, run the
+fresh-clone verification gate:
+
+```bash
+make verify
+```
+
+This installs dependencies, audits the resolved dependency versions and runs
+`composer check`. Libraries intentionally resolve their development dependencies
+without a committed lock file.
+
+If you use [pre-commit](https://pre-commit.com/), `pre-commit install` enables an
+optional Pint check on staged PHP files.
+
 A single command runs the full gate — tests, static analysis, and code style:
 
 ```bash
