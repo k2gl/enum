@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pint
+        name: Laravel Pint
+        entry: pint --config=pint.json --test
+        language: system
+        types: [php]

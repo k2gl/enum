@@ -120,6 +120,10 @@ OrderStatus::tryFromLabel('Refunded');      // null
 OrderStatus::fromLabel('Refunded');         // throws \ValueError
 ```
 
+## Further reading
+
+- [Backed enums in forms and persisted data](docs/persisting-enum-values.md)
+
 ## Pull requests are always welcome
 [Collaborate with pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
 
