@@ -38,6 +38,14 @@ jobs:
         if: matrix.php-version == '8.5'
         run: composer audit --locked
 
+      - name: Semgrep PHP security scan
+        if: matrix.php-version == '8.5'
+        run: |
+          docker run --rm \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/src,target=/src,readonly" \
+            semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402 \
+            semgrep scan --config p/php --metrics off --disable-version-check --error --strict --no-git-ignore /src
+
       - name: PHPUnit
         run: vendor/bin/phpunit
 

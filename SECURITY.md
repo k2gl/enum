@@ -10,9 +10,9 @@ you are on the most recent release before reporting an issue.
 Please report security vulnerabilities privately — not in a public issue or pull
 request.
 
-Use GitHub's private vulnerability reporting: open the **Security** tab of this
-repository and click **Report a vulnerability**. This opens a private security advisory
-visible only to the maintainers.
+Use GitHub's private vulnerability reporting to
+[report a vulnerability](https://github.com/k2gl/enum/security/advisories/new).
+This opens a private security advisory visible only to the maintainers.
 
 Please include enough detail to reproduce the issue: the affected version, your
 environment, and a minimal proof of concept if possible. You can expect an initial
